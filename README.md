@@ -1,6 +1,15 @@
 # ShieldNet
 
-Современный Windows-клиент для Xray / sing-box (Proxy и TUN режимы) с кастомизацией интерфейса, авто-фейловером, Kill Switch и автообновлением через GitHub Releases.
+ShieldNet — это быстрый, плавный и полностью настраиваемый Windows-клиент для работы с прокси- и VPN-протоколами на базе Xray и sing-box.
+
+Основные возможности:
+
+Два режима работы: лёгкий системный Proxy (Xray) и полноценный TUN-режим (sing-box) для перехвата трафика конкретных приложений и игр.
+Умная маршрутизация: готовые пресеты для популярных сервисов, блокировка рекламы и трекеров, собственные списки доменов/IP и .exe процессов, режим «Умный РФ».
+Мульти-подписки: добавление нескольких подписок с отображением остатка трафика и срока действия, быстрый пинг и автоматический выбор самого быстрого сервера.
+Надёжность соединения: встроенный Kill Switch (защита от утечек трафика) и Авто-фейловер с мгновенным переключением на рабочий сервер при обрыве.
+Комфорт и кастомизация: тёмные и светлые темы, кастомные фоны (фото, GIF, видео), пакеты скинов из папки, эффекты снега и дождя, звуки, управление из трея, плавающий мини-виджет и быстрый старт по Ctrl+Alt+V.
+Автообновление: встроенная проверка и установка свежих версий прямо из GitHub Releases.
 
 ## Сборка
 
@@ -10,7 +19,7 @@ dotnet publish ShieldNet.csproj -c Release -o publish
 
 # 2. Собрать установщик в один файл ShieldNetSetup.exe
 Compress-Archive -Path publish\ShieldNet.exe,publish\xray.exe,publish\sing-box.exe,publish\libcronet.dll,publish\geoip.dat,publish\geosite.dat -DestinationPath Installer\payload.zip -Force
-dotnet publish Installer\ShieldNetSetup.csproj -c Release -o .
+dotnet publish Installer\ShieldNetSetup.csproj -c Release -o dist.
 ```
 
 ## Автообновления через GitHub
